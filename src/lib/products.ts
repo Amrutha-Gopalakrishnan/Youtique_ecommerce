@@ -1,0 +1,211 @@
+import { images } from "./images";
+
+export type Product = {
+  id: string;
+  name: string;
+  category: "Sarees" | "Salwar Sets" | "Dress Materials" | "Bedsheets";
+  price: number;
+  mrp: number;
+  discount: number;
+  rating: number;
+  reviews: number;
+  description: string;
+  colors: string[];
+  sizes: string[];
+  fabric: string;
+  delivery: string;
+  inStock: boolean;
+  images: string[];
+  tags: ("new" | "trending" | "bestseller")[];
+};
+
+const p = (
+  id: string,
+  name: string,
+  category: Product["category"],
+  price: number,
+  mrp: number,
+  rating: number,
+  reviews: number,
+  description: string,
+  colors: string[],
+  sizes: string[],
+  fabric: string,
+  imgs: string[],
+  tags: Product["tags"] = [],
+  inStock = true,
+): Product => ({
+  id,
+  name,
+  category,
+  price,
+  mrp,
+  discount: Math.round(((mrp - price) / mrp) * 100),
+  rating,
+  reviews,
+  description,
+  colors,
+  sizes,
+  fabric,
+  delivery: "3-5 business days",
+  inStock,
+  images: imgs,
+  tags,
+});
+
+export const products: Product[] = [
+  p(
+    "royal-silk-saree",
+    "Royal Silk Saree",
+    "Sarees",
+    4499,
+    6999,
+    4.7,
+    342,
+    "A regal silk saree with intricate zari borders, perfect for weddings and grand occasions. Woven by master artisans.",
+    ["Maroon", "Red", "Emerald"],
+    ["Free Size"],
+    "Pure Silk",
+    [images.royalSilkSaree, images.royalSilkSaree2, images.weddingSaree],
+    ["bestseller", "trending"],
+  ),
+  p(
+    "banarasi-silk-saree",
+    "Banarasi Silk Saree",
+    "Sarees",
+    5999,
+    8999,
+    4.8,
+    512,
+    "Timeless Banarasi weave with delicate motifs and rich pallu. An heirloom-worthy piece.",
+    ["Gold", "Rani Pink", "Royal Blue"],
+    ["Free Size"],
+    "Banarasi Silk",
+    [images.banarasiSilkSaree, images.banarasiSilkSaree2, images.royalSilkSaree],
+    ["bestseller"],
+  ),
+  p(
+    "elegant-cotton-saree",
+    "Elegant Cotton Saree",
+    "Sarees",
+    1499,
+    2499,
+    4.5,
+    198,
+    "Breezy handloom cotton saree for everyday elegance. Soft, breathable, and effortlessly stylish.",
+    ["Beige", "Sky Blue", "Mint"],
+    ["Free Size"],
+    "Handloom Cotton",
+    [images.elegantCottonSaree, images.royalSilkSaree],
+    ["new"],
+  ),
+  p(
+    "wedding-saree-collection",
+    "Wedding Saree Collection",
+    "Sarees",
+    8999,
+    13999,
+    4.9,
+    721,
+    "Statement bridal saree with heavy embroidery, sequins and stone work. Make your big day unforgettable.",
+    ["Red", "Wine", "Ivory"],
+    ["Free Size"],
+    "Silk Blend",
+    [images.weddingSaree, images.royalSilkSaree2],
+    ["trending", "bestseller"],
+  ),
+  p(
+    "designer-salwar-set",
+    "Designer Salwar Set",
+    "Salwar Sets",
+    2799,
+    4499,
+    4.6,
+    276,
+    "A designer three-piece salwar set with embroidered yoke, dupatta, and matching bottom.",
+    ["Peach", "Mint", "Lavender"],
+    ["S", "M", "L", "XL"],
+    "Georgette",
+    [images.designerSalwarSet, images.festiveSalwarSet],
+    ["new", "trending"],
+  ),
+  p(
+    "festive-salwar-set",
+    "Festive Anarkali Salwar Set",
+    "Salwar Sets",
+    3499,
+    5499,
+    4.7,
+    189,
+    "Flowy Anarkali silhouette with detailed embroidery. Perfect for festive gatherings and pujas.",
+    ["Yellow", "Red", "Teal"],
+    ["S", "M", "L", "XL", "XXL"],
+    "Chanderi Silk",
+    [images.festiveSalwarSet, images.designerSalwarSet],
+    ["bestseller"],
+  ),
+  p(
+    "printed-kurti-material",
+    "Printed Kurti Material",
+    "Dress Materials",
+    899,
+    1499,
+    4.3,
+    132,
+    "Unstitched printed kurti material with vibrant motifs. Tailor it to your perfect fit.",
+    ["Indigo", "Rust", "Olive"],
+    ["Unstitched"],
+    "Cotton",
+    [images.printedKurtiMaterial],
+    ["new"],
+  ),
+  p(
+    "chanderi-dress-material",
+    "Chanderi Dress Material",
+    "Dress Materials",
+    1899,
+    2999,
+    4.6,
+    98,
+    "Elegant Chanderi dress material with a subtle sheen and delicate booti work.",
+    ["Cream", "Pink", "Sea Green"],
+    ["Unstitched"],
+    "Chanderi",
+    [images.chanderiDressMaterial, images.printedKurtiMaterial],
+    ["trending"],
+  ),
+  p(
+    "premium-bedsheet",
+    "Premium Bedsheet Collection",
+    "Bedsheets",
+    1299,
+    1999,
+    4.5,
+    421,
+    "300 TC premium cotton king-size bedsheet with two pillow covers. Soft, breathable, and long lasting.",
+    ["Rose", "Ivory", "Charcoal"],
+    ["King", "Queen"],
+    "Cotton (300 TC)",
+    [images.premiumBedsheet, images.softLinenBedsheet],
+    ["bestseller"],
+  ),
+  p(
+    "soft-linen-bedsheet",
+    "Soft Linen Bedsheet",
+    "Bedsheets",
+    1599,
+    2299,
+    4.4,
+    203,
+    "Luxuriously soft linen bedsheet that gets better with every wash. Comes with matching pillow covers.",
+    ["Beige", "Sage", "Slate"],
+    ["King", "Queen", "Single"],
+    "Pure Linen",
+    [images.softLinenBedsheet, images.premiumBedsheet],
+    ["new"],
+  ),
+];
+
+export const categories = ["Sarees", "Salwar Sets", "Dress Materials", "Bedsheets"] as const;
+
+export const getProductById = (id: string) => products.find((x) => x.id === id);
